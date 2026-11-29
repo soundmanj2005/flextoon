@@ -57,7 +57,7 @@ Two images are built automatically by GitHub Actions and published to `ghcr.io`:
 `flextoon` (the web app) and `flextoon-voice` (the GPU voice server).
 Unraid templates are in `unraid/`. Copy them to `/boot/config/plugins/dockerMan/templates-user/`
 on the server, then in Unraid choose **Docker > Add Container** and pick `flextoon-voice` / `flextoon`
-from the template list. Both default to the `br0` network so each can have its own IP address.
+from the template list. Both default to bridge; choose your Custom network in the template to give each its own IP address.
 Set a web password on `flextoon`, and the same API key on both containers.
 
 Example layout (give each container a fixed IP in the Unraid template):

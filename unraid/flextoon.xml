@@ -3,7 +3,7 @@
   <Name>flextoon</Name>
   <Repository>ghcr.io/soundmanj2005/flextoon:latest</Repository>
   <Registry>https://github.com/soundmanj2005/flextoon/pkgs/container/flextoon</Registry>
-  <Network>br0</Network>
+  <Network>bridge</Network>
   <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
@@ -18,7 +18,7 @@
   <DonateText/>
   <DonateLink/>
   <Requires>Optional: the FlexToon Voice container for cloned-voice narration.</Requires>
-  <Config Name="Web UI port" Target="5000" Default="5000" Mode="tcp" Description="Only used on bridge. On br0 the app listens on 5000 at its own IP." Type="Port" Display="always" Required="true" Mask="false">5000</Config>
+  <Config Name="Web UI port" Target="5000" Default="5000" Mode="tcp" Description="Only used on bridge. On a custom network the app listens on 5000 at its own IP." Type="Port" Display="always" Required="true" Mask="false">5000</Config>
   <Config Name="Data folder" Target="/data" Default="/mnt/user/appdata/flextoon/data" Mode="rw" Description="Uploads, finished videos and characters." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/flextoon/data</Config>
   <Config Name="Config folder" Target="/config" Default="/mnt/user/appdata/flextoon/config" Mode="rw" Description="Holds voice.json (voice settings). See voice.local.example.json in the project." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/flextoon/config</Config>
   <Config Name="Web password" Target="FLEXTOON_PASSWORD" Default="" Mode="" Description="Strongly recommended. Login user is flextoon unless you change the user below." Type="Variable" Display="always" Required="false" Mask="true"/>
