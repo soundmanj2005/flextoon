@@ -9,6 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/soundmanj2005/flextoon/issues</Support>
   <Project>https://github.com/soundmanj2005/flextoon</Project>
+  <Icon>https://raw.githubusercontent.com/soundmanj2005/flextoon/main/unraid/icons/flextoon.png</Icon>
   <Overview>FlexToon: turn scripts or uploaded videos into cartoons, design cartoon characters from descriptions and photos, and narrate in your own cloned voice (via the FlexToon Voice container). Open the web page on port 5000. Set a password below, since the app has no other login.</Overview>
   <Category>MediaApp:Video Tools:</Category>
   <WebUI>http://[IP]:[PORT:5000]/</WebUI>
