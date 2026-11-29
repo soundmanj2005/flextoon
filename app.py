@@ -222,16 +222,25 @@ def index():
 PAGE = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FlexToon</title>
 <style>
- body{font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1c1c24}
- h1{margin-bottom:0} .sub{color:#666;margin-top:.2rem}
- section{border:1px solid #ddd;border-radius:12px;padding:1.2rem 1.4rem;margin:1.4rem 0}
- label{display:block;margin:.8rem 0 .2rem;font-weight:600} input[type=text],textarea,select{width:100%;padding:.5rem;box-sizing:border-box}
+ :root{--bg:#ffffff;--fg:#1c1c24;--muted:#666;--border:#ddd;--card:#ffffff;--field:#ffffff;--fieldfg:#1c1c24;--status:#f3f3f6;--err:#fde8e8;--accent:#dc2878;color-scheme:light}
+ :root[data-theme=dark]{--bg:#14141b;--fg:#e8e8f0;--muted:#9a9aab;--border:#34343f;--card:#1c1c26;--field:#23232f;--fieldfg:#e8e8f0;--status:#262633;--err:#4a2326;--accent:#ff8a3d;color-scheme:dark}
+ @media (prefers-color-scheme:dark){
+  :root:not([data-theme]){--bg:#14141b;--fg:#e8e8f0;--muted:#9a9aab;--border:#34343f;--card:#1c1c26;--field:#23232f;--fieldfg:#e8e8f0;--status:#262633;--err:#4a2326;--accent:#ff8a3d;color-scheme:dark}
+ }
+ body{font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:var(--fg);background:var(--bg)}
+ h1{margin-bottom:0} .sub{color:var(--muted);margin-top:.2rem}
+ section{border:1px solid var(--border);background:var(--card);border-radius:12px;padding:1.2rem 1.4rem;margin:1.4rem 0}
+ label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+ input[type=text],textarea,select{width:100%;padding:.5rem;box-sizing:border-box;background:var(--field);color:var(--fieldfg);border:1px solid var(--border);border-radius:6px}
  textarea{min-height:90px} button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}
- .row{display:flex;gap:1rem;flex-wrap:wrap}.row>div{flex:1;min-width:200px} .hint{color:#666;font-size:.9rem}
- .status{margin-top:1rem;padding:.6rem;border-radius:8px;background:#f3f3f6;display:none}.err{background:#fde8e8}
+ .row{display:flex;gap:1rem;flex-wrap:wrap}.row>div{flex:1;min-width:200px} .hint{color:var(--muted);font-size:.9rem}
+ .status{margin-top:1rem;padding:.6rem;border-radius:8px;background:var(--status);display:none}.err{background:var(--err)}
  video,img{max-width:100%;border-radius:8px;margin-top:.8rem}
+ a{color:var(--accent)}
+ .top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+ .theme{margin-top:0;padding:.35rem .8rem;font-size:.9rem;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--fg)}
 </style>
-<h1>FlexToon</h1>
+<div class="top"><h1>FlexToon</h1><button type="button" class="theme" id="theme" title="Switch between auto, light and dark">Theme: auto</button></div>
 <p class="sub">Voice: <b>{{voice}}</b> &middot; Images: <b>{{image}}</b>
  (placeholder means offline test mode; see README to switch to real services)</p>
 
@@ -276,6 +285,15 @@ PAGE = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="wi
  <button>Create character</button>
 </form><div class="status" id="cstatus"></div><div id="cresult"></div></section>
 
+<script>
+(function(){
+ var KEY='flextoon-theme', root=document.documentElement, btn=document.getElementById('theme');
+ function load(){try{return localStorage.getItem(KEY)||'auto'}catch(e){return 'auto'}}
+ function apply(m){if(m==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',m);btn.textContent='Theme: '+m}
+ var mode=load();apply(mode);
+ btn.onclick=function(){mode={auto:'dark',dark:'light',light:'auto'}[mode];try{localStorage.setItem(KEY,mode)}catch(e){}apply(mode)};
+})();
+</script>
 <script>
 const $=s=>document.querySelector(s);
 function show(el,msg,err){el.style.display='block';el.className='status'+(err?' err':'');el.textContent=msg}
