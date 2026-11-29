@@ -7,6 +7,9 @@
 Config (environment):
   FLEXTOON_DATA            where uploads/results live (default ./data)
   FLEXTOON_MAX_MB          max upload size (default 500)
+  FLEXTOON_HOST            bind address (default 127.0.0.1; the container uses 0.0.0.0)
+  FLEXTOON_PASSWORD        if set, require a login (user FLEXTOON_USER, default 'flextoon')
+  FLEXTOON_VOICE_CONFIG    path to the voice config JSON (default voice.json)
   FLEXTOON_IMAGE_PROVIDER  placeholder (default) or openai   (openai needs OPENAI_API_KEY)
   voice.json in this folder sets the voice for generated audio, for example
       {"provider": "elevenlabs", "voice_id": "YOUR_CLONED_VOICE_ID"}   (needs ELEVENLABS_API_KEY)
@@ -14,6 +17,7 @@ Binds to 127.0.0.1 only. Don't expose it to the internet without adding authenti
 """
 from __future__ import annotations
 
+import hmac
 import json
 import os
 import re
@@ -22,7 +26,7 @@ import traceback
 import uuid
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, render_template_string, request, send_file
+from flask import Flask, Response, abort, jsonify, render_template_string, request, send_file
 
 import cartoonize
 import characters
@@ -45,8 +49,21 @@ JOBS: dict[str, dict] = {}
 LOCK = threading.Lock()
 
 
+@app.before_request
+def _require_login():
+    """Optional HTTP basic auth. Set FLEXTOON_PASSWORD (user: FLEXTOON_USER, default 'flextoon')."""
+    password = os.environ.get("FLEXTOON_PASSWORD")
+    if not password:
+        return None
+    auth = request.authorization
+    user = os.environ.get("FLEXTOON_USER", "flextoon")
+    if auth and hmac.compare_digest(auth.username or "", user) and hmac.compare_digest(auth.password or "", password):
+        return None
+    return Response("Login required", 401, {"WWW-Authenticate": 'Basic realm="FlexToon"'})
+
+
 def voice_cfg() -> dict:
-    p = Path("voice.json")
+    p = Path(os.environ.get("FLEXTOON_VOICE_CONFIG", "voice.json"))
     return json.loads(p.read_text()) if p.exists() else {"provider": "placeholder"}
 
 
@@ -283,4 +300,4 @@ $('#cform').onsubmit=e=>{e.preventDefault();submit(e.target,'/api/characters',$(
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")), debug=False)
+    app.run(host=os.environ.get("FLEXTOON_HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "5000")), debug=False)

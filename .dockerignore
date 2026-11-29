@@ -1,0 +1,12 @@
+.git
+data
+out
+characters
+voice.json
+project.json
+.env
+*.mp4
+*.wav
+voice_server/voices
+voice_server/models
+__pycache__

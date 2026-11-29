@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>flextoon-voice</Name>
+  <Repository>ghcr.io/soundmanj2005/flextoon-voice:latest</Repository>
+  <Registry>https://github.com/soundmanj2005/flextoon/pkgs/container/flextoon-voice</Registry>
+  <Network>br0</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/soundmanj2005/flextoon/issues</Support>
+  <Project>https://github.com/soundmanj2005/flextoon</Project>
+  <Overview>FlexToon Voice: self-hosted text-to-speech with voice cloning (Chatterbox) for FlexToon. Needs an NVIDIA GPU and the Nvidia Driver plugin. Put a 10-20 second reference recording named myvoice.wav in the Voices folder. Set a Network Type of br0 and a fixed IP to give it its own address. Keep it on your LAN.</Overview>
+  <Category>Tools: MediaApp:Other</Category>
+  <WebUI/>
+  <ExtraParams>--runtime=nvidia</ExtraParams>
+  <PostArgs/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>Nvidia Driver plugin with a supported NVIDIA GPU.</Requires>
+  <Config Name="API Key" Target="VOICE_API_KEY" Default="" Mode="" Description="Required. A long random string. FlexToon sends it with every request." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Voices folder" Target="/voices" Default="/mnt/user/appdata/flextoon-voice/voices" Mode="rw" Description="Reference recordings. myvoice.wav here is the voice named myvoice." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/flextoon-voice/voices</Config>
+  <Config Name="Models folder" Target="/models" Default="/mnt/user/appdata/flextoon-voice/models" Mode="rw" Description="Downloaded model files (a few GB, downloaded on first use)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/flextoon-voice/models</Config>
+  <Config Name="Port" Target="8000" Default="8000" Mode="tcp" Description="Only used if the container is on bridge. On br0 it listens on 8000 at its own IP." Type="Port" Display="advanced" Required="false" Mask="false">8000</Config>
+  <Config Name="Backend" Target="VOICE_BACKEND" Default="chatterbox" Mode="" Description="chatterbox, or dummy to test the plumbing without a model." Type="Variable" Display="advanced" Required="false" Mask="false">chatterbox</Config>
+  <Config Name="NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="GPU to use (all, or a GPU UUID)." Type="Variable" Display="advanced" Required="true" Mask="false">all</Config>
+  <Config Name="NVIDIA_DRIVER_CAPABILITIES" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,utility" Mode="" Description="" Type="Variable" Display="advanced-hide" Required="true" Mask="false">compute,utility</Config>
+</Container>

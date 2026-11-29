@@ -52,6 +52,15 @@ set `FLEXTOON_IMAGE_PROVIDER=openai` and `OPENAI_API_KEY` for real character art
 Use a character in a scene with `"character": "Sam"`. Voice and images are cached by content, so editing
 one scene only pays for that scene.
 
+## Run it as Docker containers (Unraid)
+Two images are built automatically by GitHub Actions and published to `ghcr.io`:
+`flextoon` (the web app) and `flextoon-voice` (the GPU voice server).
+Unraid templates are in `unraid/`. Copy them to `/boot/config/plugins/dockerMan/templates-user/`
+on the server, then in Unraid choose **Docker > Add Container** and pick `flextoon-voice` / `flextoon`
+from the template list. Both default to the `br0` network so each can have its own IP address.
+Set a web password on `flextoon`, and the same API key on both containers.
+Tested without a GPU only; the Chatterbox model itself has not been run on real hardware yet.
+
 ## Self-hosted voice (no per-use fees)
 FlexToon can run its own voice cloning on a GPU machine such as an Unraid box instead of a paid service.
 See `voice_server/README.md` to run the server, then copy `voice.local.example.json` to `voice.json`
