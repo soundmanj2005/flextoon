@@ -59,6 +59,16 @@ Unraid templates are in `unraid/`. Copy them to `/boot/config/plugins/dockerMan/
 on the server, then in Unraid choose **Docker > Add Container** and pick `flextoon-voice` / `flextoon`
 from the template list. Both default to the `br0` network so each can have its own IP address.
 Set a web password on `flextoon`, and the same API key on both containers.
+
+Example layout (give each container a fixed IP in the Unraid template):
+
+| Container | Fixed IP | Port |
+|---|---|---|
+| `flextoon` (web app) | 10.7.30.180 | 5000 |
+| `flextoon-voice` | 10.7.30.181 | 8000 |
+
+Put `voice.json` in the app's config folder (`/mnt/user/appdata/flextoon/config/voice.json`) with
+`"url": "http://10.7.30.181:8000"`. See `voice.local.example.json`.
 Tested without a GPU only; the Chatterbox model itself has not been run on real hardware yet.
 
 ## Self-hosted voice (no per-use fees)
